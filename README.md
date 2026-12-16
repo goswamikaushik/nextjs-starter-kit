@@ -1,113 +1,36 @@
-# Next.js Boilerplate
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-A production-ready Next.js 16 + React 19 boilerplate with feature-based architecture, a complete chart showcase, auth page scaffolding, and a strict code-quality pipeline.
+## Getting Started
 
-**Full documentation for developers and AI tools: [CLAUDE.md](CLAUDE.md)**
-
----
-
-## Quick Start
+First, run the development server:
 
 ```bash
-pnpm install
-pnpm dev    # http://localhost:3000 → auto-redirects to /dashboard
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Requires `.env` at project root (already committed with dev defaults):
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```env
-NEXT_PUBLIC_DOMAIN=http://localhost:3000
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
----
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Tech Stack
+## Learn More
 
-| Layer           | Technology                       |
-| --------------- | -------------------------------- |
-| Framework       | Next.js 16.2.4 (App Router)      |
-| Language        | TypeScript 5 (strict)            |
-| Styling         | Tailwind CSS 4                   |
-| Components      | shadcn/ui (radix-nova) + Base UI |
-| Charts          | Recharts 3.8                     |
-| Tables          | TanStack Table 8                 |
-| State           | Redux Toolkit 2 + redux-persist  |
-| Env             | Zod 4 validation                 |
-| Package Manager | pnpm                             |
+To learn more about Next.js, take a look at the following resources:
 
----
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## Commands
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-| Command            | Purpose                                         |
-| ------------------ | ----------------------------------------------- |
-| `pnpm dev`         | Dev server                                      |
-| `pnpm build`       | Production build (runs lint + type-check first) |
-| `pnpm start`       | Production server                               |
-| `pnpm lint`        | ESLint                                          |
-| `pnpm prettier`    | Format all files                                |
-| `pnpm check-types` | TypeScript check (no emit)                      |
+## Deploy on Vercel
 
-Add shadcn components: `pnpm dlx shadcn@latest add <component>`
-Update / overwrite all shadcn components: `pnpm dlx shadcn@latest add --all --overwrite --yes`
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
----
-
-## Key Conventions
-
-- **Middleware is `src/proxy.ts`**, not `middleware.ts` — Next.js 16 breaking change
-- **Never hardcode routes** — use `SITE_ROUTES` from `@/constants`
-- **Page files are thin shells** — all logic lives in `src/features/{group}/{feature}/`
-- **Never use `useSelector`/`useDispatch`** — use `useAppSelector`/`useAppDispatch` from `@/redux/hook`
-- **No `useMemo`/`useCallback`/`React.memo`** — React Compiler is enabled and handles this
-- **No `tailwind.config.js`** — Tailwind v4 config lives in CSS variables in `globals.css`
-- **Never access `process.env.*` directly** — import from `@/lib/env`
-
-See [CLAUDE.md](CLAUDE.md) for the full rule set.
-
----
-
-## Project Structure
-
-```
-src/
-├── app/                    # Next.js App Router (thin page shells only)
-│   ├── (app)/              # Authenticated app routes: /dashboard, /profile, /charts
-│   ├── (auth)/             # Auth routes: /sign-in, /sign-up, /forgot-password
-│   ├── (marketing)/        # Public routes: /, /about, /contact-us, etc.
-│   ├── layout.tsx          # Root layout (fonts, metadata)
-│   ├── robots.ts           # /robots.txt
-│   └── sitemap.ts          # /sitemap.xml
-├── features/               # All actual page logic, co-located by feature
-│   ├── app/                # Dashboard, Profile, Charts components
-│   ├── auth/               # Sign-in, Sign-up, Forgot-password components
-│   └── marketing/          # About, Contact, Privacy, Terms components
-├── components/
-│   ├── ui/                 # shadcn/ui primitives
-│   ├── area-charts/        # Recharts area chart variants
-│   ├── bar-charts/         # Recharts bar chart variants
-│   ├── line-charts/        # Recharts line chart variants
-│   ├── pie-charts/         # Recharts pie/donut chart variants
-│   ├── radar-charts/       # Recharts radar chart variants
-│   ├── radial-charts/      # Recharts radial bar chart variants
-│   └── common/             # Shared reusable components
-├── constants/              # SITE_ROUTES, METADATA, mock data
-├── lib/                    # env.ts (Zod), utils.ts (cn)
-├── hooks/                  # use-mobile.ts
-├── redux/                  # store.ts, hook.ts
-└── proxy.ts                # Next.js 16 middleware (x-current-path header)
-```
-
-See [CLAUDE.md](CLAUDE.md) for the file-by-file breakdown.
-
----
-
-## Environment Variables
-
-| Variable             | Required | Purpose                                    |
-| -------------------- | -------- | ------------------------------------------ |
-| `NEXT_PUBLIC_DOMAIN` | Yes      | Base URL for metadata, sitemap, robots.txt |
-
----
-
-See [CLAUDE.md](CLAUDE.md) for architecture decisions, known gotchas, NEVER-do rules, and the full feature reference.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

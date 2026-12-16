@@ -94,6 +94,13 @@ export const METADATA: Record<string, Metadata> = {
     alternates: {
       canonical: `${base}${SITE_ROUTES.APP.PROFILE}`
     }
+  },
+  [SITE_ROUTES.APP.CHARTS]: {
+    title: 'Charts',
+    description: 'Charts',
+    alternates: {
+      canonical: `${base}${SITE_ROUTES.APP.CHARTS}`
+    }
   }
 } as const;
 

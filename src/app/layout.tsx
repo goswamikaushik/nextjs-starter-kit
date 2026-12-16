@@ -1,18 +1,13 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
-import { METADATA } from '@/constants';
-import { headers } from 'next/headers';
+import { METADATA, SITE_ROUTES } from '@/constants';
 import { Geist } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/common';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const headerList = await headers();
-  const path = headerList.get('x-current-path') ?? '/';
-  return METADATA[path];
-}
+export const metadata: Metadata = METADATA[SITE_ROUTES.MARKETING.HOME];
 
 export default function RootLayout({
   children

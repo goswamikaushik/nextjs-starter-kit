@@ -278,7 +278,7 @@ All of the following are already present in `src/components/ui/`. Check this lis
 
 ### Styling
 
-- Use `cn()` from `@/lib/utils` for conditional class merging — never string-concat Tailwind classes
+- Use `cn()` from `cn` for conditional class merging — never string-concat Tailwind classes
 - Container queries: use `@container/{name}` on parent, `@[size]/{name}:` on children
 - `data-[slot=*]` selectors: shadcn uses these to target internal component parts — do not remove them
 - Tailwind v4: no `theme()` function in class values, no `tailwind.config.js` — use CSS variables directly

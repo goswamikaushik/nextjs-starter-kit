@@ -1,6 +1,6 @@
 # Next.js Boilerplate
 
-A production-ready Next.js 16 + React 19 boilerplate with feature-based architecture, Cache Components & Partial Prefetching enabled, a complete chart showcase, auth page scaffolding, and a strict code-quality pipeline.
+A minimal Next.js 16 + React 19 starter boilerplate with App Router, Turbopack, Cache Components & Partial Prefetching enabled, React Compiler, TypeScript strict mode, Tailwind CSS v4, Zod environment validation, and a pre-configured ESLint/Prettier/Husky quality pipeline.
 
 **Full documentation for developers and AI tools: [CLAUDE.md](CLAUDE.md)**
 
@@ -12,7 +12,7 @@ A production-ready Next.js 16 + React 19 boilerplate with feature-based architec
 pnpm install
 ```
 
-Create a `.env` file at the project root (gitignored via `.env*`):
+Create a `.env` file at the project root (gitignored via `.env*`, or use the existing local `.env`):
 
 ```env
 NEXT_PUBLIC_DOMAIN=http://localhost:3000
@@ -21,91 +21,90 @@ NEXT_PUBLIC_DOMAIN=http://localhost:3000
 Then start the dev server:
 
 ```bash
-pnpm dev    # http://localhost:3000 → redirects to /dashboard
+pnpm dev    # http://localhost:3000
 ```
+
+Node version specified in [.nvmrc](.nvmrc): `v24.15.0`.
 
 ---
 
 ## Tech Stack
 
-| Layer           | Technology                                                     |
-| --------------- | -------------------------------------------------------------- |
-| Framework       | Next.js 16.5.1 (App Router, Turbopack, Cache Components, PPR)  |
-| UI Runtime      | React 19.3.1 + React Compiler                                  |
-| Language        | TypeScript 5 (strict)                                          |
-| Styling         | Tailwind CSS 4.3.3 (`@tailwindcss/turbopack`)                  |
-| Components      | shadcn/ui (radix-nova) + Base UI (`@base-ui/react`) + radix-ui |
-| Charts          | Recharts 3.8.0                                                 |
-| Tables          | TanStack Table 8                                               |
-| State           | Redux Toolkit 2 + redux-persist                                |
-| Env             | Zod 4 validation                                               |
-| Package Manager | pnpm (`12.8.1`)                                                |
-| Code Quality    | ESLint 10 + Prettier 3 + Husky 9 + lint-staged 16              |
+| Layer           | Technology                                                       |
+| --------------- | ---------------------------------------------------------------- |
+| Framework       | Next.js 16.5.2 (App Router, Turbopack, Cache Components, PPR)    |
+| UI Runtime      | React 19.3.1 + React Compiler (`babel-plugin-react-compiler`)    |
+| Language        | TypeScript 5 (strict mode)                                       |
+| Styling         | Tailwind CSS 4.3.3 (`@tailwindcss/turbopack`)                    |
+| UI Tooling      | shadcn/ui CLI configured (`components.json`, `radix-nova` style) |
+| Env Validation  | Zod 4 (`^4.6.7`)                                                 |
+| Package Manager | pnpm (`12.8.1`)                                                  |
+| Code Quality    | ESLint 10 + Prettier 3.10.3 + Husky 9 + lint-staged 17           |
 
 ---
 
 ## Commands
 
-| Command            | Purpose                                         |
-| ------------------ | ----------------------------------------------- |
-| `pnpm dev`         | Dev server                                      |
-| `pnpm build`       | Production build (runs lint + type-check first) |
-| `pnpm start`       | Production server                               |
-| `pnpm lint`        | ESLint                                          |
-| `pnpm prettier`    | Format all files                                |
-| `pnpm check-types` | TypeScript check (no emit)                      |
+| Command            | Purpose                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| `pnpm dev`         | Start Next.js dev server                                      |
+| `pnpm build`       | Production build (runs `lint` + `check-types` via `prebuild`) |
+| `pnpm start`       | Start production server                                       |
+| `pnpm lint`        | Run ESLint (`eslint-config-next`)                             |
+| `pnpm prettier`    | Format all files with Prettier                                |
+| `pnpm check-types` | TypeScript type-check (`tsc --noEmit`)                        |
 
-Add shadcn components: `pnpm dlx shadcn@latest add <component>`
-Update / overwrite all shadcn components: `pnpm dlx shadcn@latest add --all --overwrite --yes`
+Git hooks via Husky:
+
+- `pre-commit`: runs `pnpm lint-staged` (`eslint --fix` + `prettier --write` on JS/TS, `prettier --write` on JSON/YAML/MD/HTML/CSS)
+- `pre-push`: runs `pnpm build`
+
+Adding shadcn/ui components (none installed yet; configured in [components.json](components.json)):
+
+```bash
+pnpm dlx shadcn@latest add <component>
+```
 
 ---
 
 ## Key Conventions
 
-- **Middleware is `src/proxy.ts`**, not `middleware.ts` — Next.js 16 convention
-- **Cache Components & Partial Prefetching are enabled** in `next.config.ts` (`cacheComponents: true`, `partialPrefetching: true`) — export static `metadata = METADATA[SITE_ROUTES....]` on each `page.tsx` (and root fallback in `src/app/layout.tsx`) rather than calling `headers()` in root `generateMetadata()`
-- **Tailwind CSS v4 uses `@tailwindcss/turbopack`** configured via `turbopack.rules` in `next.config.ts` (no `postcss.config.mjs` or `tailwind.config.js`)
-- **Never hardcode routes** — use `SITE_ROUTES` from `@/constants`
-- **Page files are thin shells** — export static `metadata` and render the feature component from `src/features/{group}/{feature}/`
-- **Never use `useSelector`/`useDispatch`** — use `useAppSelector`/`useAppDispatch` from `@/redux/hook`
-- **No `useMemo`/`useCallback`/`React.memo`** — React Compiler is enabled and handles this
-- **Never access `process.env.*` directly** — import from `@/lib/env`
+- **Cache Components & Partial Prefetching are enabled** in [next.config.ts](next.config.ts) (`cacheComponents: true`, `partialPrefetching: true`) — export static `metadata` on pages/layouts rather than reading request headers dynamically
+- **Tailwind CSS v4 uses `@tailwindcss/turbopack`** configured via `turbopack.rules` in [next.config.ts](next.config.ts) with theme tokens in [src/app/globals.css](src/app/globals.css) (no `postcss.config.mjs` or `tailwind.config.js`)
+- **Centralize routes and metadata** — use `SITE_ROUTES` and `METADATA` from [src/constants/index.ts](src/constants/index.ts), which also drive `robots.ts` and `sitemap.ts`
+- **No `useMemo`/`useCallback`/`React.memo`** — `reactCompiler: true` is enabled in [next.config.ts](next.config.ts)
+- **Never access `process.env.*` directly in app code** — import validated values (`clientEnv`, `DOMAIN`) from [src/lib/env.ts](src/lib/env.ts)
+- **Use `@/*` path aliases** (`./src/*` in [tsconfig.json](tsconfig.json)) instead of deep relative imports
+- **Next.js 16 proxy convention** — if request middleware is added later, Next.js 16 uses `src/proxy.ts` rather than `middleware.ts`
 
-See [CLAUDE.md](CLAUDE.md) for the full rule set.
+See [CLAUDE.md](CLAUDE.md) for the full rule set and architecture notes.
 
 ---
 
 ## Project Structure
 
-```
+```text
+public/
+├── file.svg
+├── globe.svg
+├── next.svg
+├── vercel.svg
+└── window.svg
+
 src/
-├── app/                    # Next.js App Router (thin page shells + static metadata)
-│   ├── (app)/              # App routes: /dashboard, /profile, /charts
-│   ├── (auth)/             # Auth routes: /sign-in, /sign-up, /forgot-password
-│   ├── (marketing)/        # Public routes: /about, /contact-us, /privacy-policy, /terms-of-service
-│   ├── layout.tsx          # Root layout (Geist font, theme provider, fallback metadata)
+├── app/
+│   ├── favicon.ico
+│   ├── globals.css         # Tailwind v4 import, @theme inline tokens, dark media query
+│   ├── layout.tsx          # Root layout (Geist & Geist Mono fonts, root metadata)
 │   ├── not-found.tsx       # Global 404 page
-│   ├── page.tsx            # Root / (redirects to /dashboard)
-│   ├── robots.ts           # /robots.txt
-│   └── sitemap.ts          # /sitemap.xml
-├── features/               # All actual page logic, co-located by feature
-│   ├── app/                # Dashboard, Profile, Charts components
-│   ├── auth/               # Sign-in, Sign-up, Forgot-password components
-│   └── marketing/          # About, Contact, Privacy, Terms components
-├── components/
-│   ├── ui/                 # shadcn/ui primitives (read-only)
-│   ├── area-charts/        # Recharts area chart variants
-│   ├── bar-charts/         # Recharts bar chart variants
-│   ├── line-charts/        # Recharts line chart variants
-│   ├── pie-charts/         # Recharts pie/donut chart variants
-│   ├── radar-charts/       # Recharts radar chart variants
-│   ├── radial-charts/      # Recharts radial bar chart variants
-│   └── common/             # Shared reusable components (e.g. ThemeProvider)
-├── constants/              # SITE_ROUTES, METADATA, mock data
-├── lib/                    # env.ts (Zod), utils.ts (cn)
-├── hooks/                  # use-mobile.ts
-├── redux/                  # store.ts, hook.ts
-└── proxy.ts                # Next.js 16 middleware
+│   ├── page.tsx            # Root / starter page
+│   ├── robots.ts           # /robots.txt (uses APP_ROUTES, AUTH_ROUTES, MARKETING_ROUTES)
+│   └── sitemap.ts          # /sitemap.xml (uses MARKETING_ROUTES, AUTH_ROUTES)
+├── constants/
+│   ├── dashboard.ts        # tableMockData (68 sample rows for future dashboard use)
+│   └── index.ts            # SITE_ROUTES, route groups, METADATA, SOCIAL_LINKS
+└── lib/
+    └── env.ts              # Zod env validation (clientEnv, DOMAIN)
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the file-by-file breakdown.
@@ -120,4 +119,4 @@ See [CLAUDE.md](CLAUDE.md) for the file-by-file breakdown.
 
 ---
 
-See [CLAUDE.md](CLAUDE.md) for architecture decisions, known gotchas, NEVER-do rules, and the full feature reference.
+See [CLAUDE.md](CLAUDE.md) for architecture decisions, known gotchas, and AI agent guidelines.

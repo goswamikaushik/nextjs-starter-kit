@@ -21,21 +21,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 # Next.js Boilerplate — Frontend
 
 > **Read [CLAUDE.md](CLAUDE.md) first.** It is the single source of truth —
-> product context, full project structure, all conventions, known bugs, NEVER-do rules.
+> product context, full project structure, all conventions, known gotchas, NEVER-do rules.
 
 ---
 
 ## Summary for AI agents
 
-Next.js 16.2.4 + React 19 frontend boilerplate (App Router, TypeScript strict, Tailwind v4, Redux Toolkit). Dev server: `pnpm dev` at `http://localhost:3000`. This version has breaking changes from Next.js ≤15 — middleware is `src/proxy.ts`, not `middleware.ts`.
+Next.js 16.5.2 + React 19.3.1 starter boilerplate (App Router, Turbopack, Cache Components, Partial Prefetching, TypeScript strict, Tailwind CSS v4 with `@tailwindcss/turbopack`, Zod env validation). Dev server: `pnpm dev` at `http://localhost:3000`. This version has breaking changes from Next.js ≤15 — if middleware is added, Next.js 16 uses `src/proxy.ts`, not `middleware.ts`.
 
 Full context in [CLAUDE.md](CLAUDE.md) including:
 
-- **Middleware is `src/proxy.ts`** — do not create or edit `middleware.ts`
-- **Redux store is empty** — all slices commented out; `useAppSelector` returns nothing until slices are added
-- **Auth forms are UI scaffolding only** — no backend, no submit handlers wired up
+- **Minimal starter state** — only `/` ([src/app/page.tsx](src/app/page.tsx)), `not-found.tsx`, `robots.ts`, and `sitemap.ts` exist; `SITE_ROUTES` and `METADATA` in [src/constants/index.ts](src/constants/index.ts) define planned routes
+- **Middleware convention** — no `src/proxy.ts` exists yet; if adding middleware, create `src/proxy.ts`, never `middleware.ts`
+- **Cache Components & Partial Prefetching enabled** — export static `metadata` from `METADATA[SITE_ROUTES....]` rather than reading request headers dynamically
 - **React Compiler is enabled** — never add `useMemo`, `useCallback`, or `React.memo`
-- **All routes must go through `SITE_ROUTES`** in `src/constants/index.ts`
+- **All routes & env vars are centralized** — use `SITE_ROUTES` from [src/constants/index.ts](src/constants/index.ts) and `clientEnv` / `DOMAIN` from [src/lib/env.ts](src/lib/env.ts)
 
 ---
 
@@ -43,18 +43,15 @@ Full context in [CLAUDE.md](CLAUDE.md) including:
 
 ### Requires human review BEFORE executing
 
-- Changes to `src/proxy.ts` (middleware) — affects every request
+- Creating or changing `src/proxy.ts` (middleware) — affects every request
 - Adding env vars — requires Zod schema update in `src/lib/env.ts` and deployment config
-- Changing Redux persist config — can corrupt browser-persisted state
-- Modifying `SITE_ROUTES` — cascades to metadata, robots.txt, sitemap.xml
-- Changing provider nesting in `src/app/(app)/layout.tsx`
+- Modifying `SITE_ROUTES` — cascades to metadata, `robots.ts`, `sitemap.ts`
+- Changing [next.config.ts](next.config.ts) compiler/caching/Turbopack settings
 
 ### Safe for autonomous execution
 
-- New chart components in `src/components/{type}-charts/`
-- New pages following thin-shell + feature-component pattern
-- Styling changes (Tailwind classes, CSS variables)
-- Adding Redux slices inside `appReducer` in `src/redux/store.ts`
+- New pages following the `SITE_ROUTES` + static `METADATA` pattern
+- Styling changes (Tailwind classes, CSS variables in `src/app/globals.css`)
 - Bug fixes with narrow, clear scope
 
 ---

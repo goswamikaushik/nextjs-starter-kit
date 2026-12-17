@@ -1,7 +1,3 @@
 allowBuilds:
-  msw: true
-  sharp: true
-  unrs-resolver: true
-overrides:
-  '@types/react': '^19'
-  '@types/react-dom': '^19'
+  sharp: false
+  unrs-resolver: false

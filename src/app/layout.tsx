@@ -1,28 +1,24 @@
 import type { Metadata } from 'next';
-import './globals.css';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { METADATA, SITE_ROUTES } from '@/constants';
-import { Geist } from 'next/font/google';
-import { ThemeProvider } from '@/components/common';
-import { cn } from 'cn';
+import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin']
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin']
+});
 
 export const metadata: Metadata = METADATA[SITE_ROUTES.MARKETING.HOME];
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="en"
-      className={cn('h-full', 'antialiased', 'font-sans', geist.variable)}
-      suppressHydrationWarning
-    >
-      <body className="flex min-h-full flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
